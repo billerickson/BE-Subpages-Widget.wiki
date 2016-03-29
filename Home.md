@@ -35,3 +35,32 @@ function ja_be_subpages_toplevel( $class, $subpage ) {
 }
 add_filter( 'be_subpages_widget_class', 'ja_be_subpages_toplevel', 10, 2 );
 ```
+
+#### On Blog (`is_home()`), display widget. Helpful if you have nested your blog page.
+```php
+/**
+ * Show nav widget on home
+ *
+ * @since 1.0.0
+ */
+function ja_blog_submenu_display( $show ) {
+	if ( is_home() )
+		return true;
+
+	return $show;
+}
+add_filter( 'be_subpages_widget_display_override', 'ja_blog_submenu_display' );
+
+/**
+ * Show nav widget on home
+ *
+ * @since 1.0.0
+ */
+function ja_blog_submenu_post( $post ) {
+	if ( is_home() ) 
+		$post = get_post( get_option( 'page_for_posts' ) );
+
+	return $post;
+}
+add_filter( 'be_subpages_widget_override_post', 'ja_blog_submenu_post' );
+```
